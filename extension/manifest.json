@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "MSKE-CAF Sentiment Selection",
+  "version": "1.0.0",
+  "description": "Select webpage text and analyze it using your local sentiment backend.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:5000/*", "http://localhost:5000/*"],
+  "content_scripts": [{"matches": ["<all_urls>"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle"}],
+  "action": {"default_popup": "popup.html", "default_title": "Analyze selected text"}
+}

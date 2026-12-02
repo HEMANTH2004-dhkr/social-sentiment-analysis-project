@@ -1,0 +1,215 @@
+{
+  "dataset": "sample_reviews_labeled.csv",
+  "total_rows": 75,
+  "train_rows": 57,
+  "test_rows": 18,
+  "random_state": 42,
+  "labels": [
+    "Positive",
+    "Negative",
+    "Neutral"
+  ],
+  "models": {
+    "VADER": {
+      "status": "evaluated",
+      "metrics": {
+        "accuracy_percent": 88.89,
+        "macro_precision_percent": 89.68,
+        "macro_recall_percent": 88.89,
+        "macro_f1_percent": 88.85,
+        "confusion_matrix_labels": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ],
+        "confusion_matrix": [
+          [
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        "classification_report": {
+          "Positive": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 6.0
+          },
+          "Negative": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "Neutral": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "accuracy": 0.8888888888888888,
+          "macro avg": {
+            "precision": 0.8968253968253969,
+            "recall": 0.888888888888889,
+            "f1-score": 0.8885003885003885,
+            "support": 18.0
+          },
+          "weighted avg": {
+            "precision": 0.8968253968253967,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8885003885003884,
+            "support": 18.0
+          }
+        }
+      }
+    },
+    "TextBlob": {
+      "status": "evaluated",
+      "metrics": {
+        "accuracy_percent": 83.33,
+        "macro_precision_percent": 85.71,
+        "macro_recall_percent": 83.33,
+        "macro_f1_percent": 83.08,
+        "confusion_matrix_labels": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ],
+        "confusion_matrix": [
+          [
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            4
+          ]
+        ],
+        "classification_report": {
+          "Positive": {
+            "precision": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7692307692307693,
+            "support": 6.0
+          },
+          "Negative": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "Neutral": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 6.0
+          },
+          "accuracy": 0.8333333333333334,
+          "macro avg": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8307692307692308,
+            "support": 18.0
+          },
+          "weighted avg": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8307692307692308,
+            "support": 18.0
+          }
+        }
+      }
+    },
+    "TF-IDF + Logistic Regression": {
+      "status": "evaluated",
+      "metrics": {
+        "accuracy_percent": 44.44,
+        "macro_precision_percent": 38.89,
+        "macro_recall_percent": 44.44,
+        "macro_f1_percent": 41.11,
+        "confusion_matrix_labels": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ],
+        "confusion_matrix": [
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            5,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            5
+          ]
+        ],
+        "classification_report": {
+          "Positive": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 6.0
+          },
+          "Negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 6.0
+          },
+          "Neutral": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "accuracy": 0.4444444444444444,
+          "macro avg": {
+            "precision": 0.3888888888888889,
+            "recall": 0.4444444444444445,
+            "f1-score": 0.41111111111111115,
+            "support": 18.0
+          },
+          "weighted avg": {
+            "precision": 0.3888888888888889,
+            "recall": 0.4444444444444444,
+            "f1-score": 0.41111111111111115,
+            "support": 18.0
+          }
+        }
+      }
+    },
+    "CardiffNLP Twitter RoBERTa": {
+      "status": "unavailable",
+      "reason": "Skipped by --skip-roberta."
+    },
+    "Three-model majority vote": {
+      "status": "unavailable",
+      "reason": "Requires available predictions from all three models."
+    }
+  },
+  "warning": "The included hand-written dataset is small and not representative. Metrics are diagnostic, not a production accuracy claim."
+}

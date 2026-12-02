@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MSKE-CAF Sentiment Workbench</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">SENTIMENT INTELLIGENCE</p>
+      <h1>Review &amp; Text Analyzer</h1>
+      <p class="sub">Single text · review datasets · explainable insights</p>
+    </div>
+    <span id="health" class="pill">Connecting…</span>
+  </header>
+  <nav>
+    <button class="tab active" data-tab="single">Single text</button>
+    <button class="tab" data-tab="dataset">Dataset analysis</button>
+    <button class="tab" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="about">Model notes</button>
+  </nav>
+  <main>
+    <section id="single" class="panel">
+      <h2>Analyze a sentence or review</h2>
+      <p>Paste a review, social post, or short text.</p>
+      <textarea id="singleText" rows="5" maxlength="20000" placeholder="Example: The delivery was quick and the product quality is excellent!"></textarea>
+      <div class="actions">
+        <span id="charCount">0 / 20000</span>
+        <button id="analyzeBtn" class="primary">Analyze sentiment</button>
+      </div>
+      <div id="singleResult" class="result hidden"></div>
+    </section>
+    <section id="dataset" class="panel hidden">
+      <h2>Analyze a review collection</h2>
+      <p>CSV, XLSX, XLS, or JSON. Use a review-text column named review, text, content, comment, feedback, sentence, message, or body.</p>
+      <p><a href="/static/sample_reviews_labeled.csv" download>Download included sample review dataset (75 labeled examples)</a></p>
+      <div class="upload">
+        <input type="file" id="datasetFile" accept=".csv,.xlsx,.xls,.json">
+        <button id="datasetBtn" class="primary">Analyze dataset</button>
+      </div>
+      <div id="datasetResult" class="result hidden"></div>
+    </section>
+    <section id="dashboard" class="panel hidden">
+      <h2>Analysis dashboard</h2>
+      <p>Sentiment history and trends from records saved to MySQL.</p>
+      <form id="dashboardFilters" class="filterbar">
+        <label>From <input name="start_date" type="date"></label>
+        <label>To <input name="end_date" type="date"></label>
+        <label>Sentiment
+          <select name="sentiment">
+            <option value="">All</option><option>Positive</option><option>Negative</option><option>Neutral</option>
+          </select>
+        </label>
+        <label>Emotion
+          <select name="emotion">
+            <option value="">All</option><option>Joy</option><option>Anger</option><option>Sadness</option>
+            <option>Fear</option><option>Disgust</option><option>Surprise</option>
+          </select>
+        </label>
+        <label>Aspect
+          <select name="aspect">
+            <option value="">All</option><option>Battery</option><option>Camera</option><option>Screen</option>
+            <option>Price</option><option>Delivery</option><option>Customer service</option><option>Quality</option>
+            <option>Performance</option><option>Design</option><option>Sound</option><option>Comfort</option>
+            <option>Food</option><option>App</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Apply filters</button>
+        <button class="secondary" id="clearDashboardFilters" type="button">Clear</button>
+      </form>
+      <div id="dashboardResult" class="result">Loading dashboard…</div>
+      <section class="model-comparison">
+        <h2>Model evaluation comparison</h2>
+        <p>Scores use the configured labeled evaluation split; they are diagnostic and depend on dataset quality.</p>
+        <div id="modelComparisonResult" class="result">Loading model evaluation…</div>
+      </section>
+    </section>
+    <section id="about" class="panel hidden">
+      <h2>Model and interpretation notes</h2>
+      <ul>
+        <li>The default engine is VADER, selected to avoid long transformer downloads or training at startup.</li>
+        <li>LIME provides local word-level explanations; these show model influence, not causal evidence.</li>
+        <li>Aspect detection uses a built-in vocabulary, and emotion labels use a small lexical indicator list. Both may miss domain-specific language and are not calibrated probabilities.</li>
+        <li>Displayed sentiment percentages are normalized lexical proportions for VADER or model scores for the optional demo model; neither is guaranteed to be calibrated.</li>
+        <li>The guidance describes RoBERTa + symbolic knowledge + cross-attention. This fast deliverable does not claim to reproduce or validate the complete trainable MSKE-CAF architecture.</li>
+        <li>For research-grade reporting, evaluate on held-out labeled data with accuracy, macro-F1, per-class precision/recall, and a confusion matrix.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Local application · API at 127.0.0.1:5000</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

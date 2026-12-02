@@ -1,0 +1,64 @@
+{
+  "dataset": "examples\\sample_reviews_labeled.csv",
+  "total_rows": 75,
+  "train_rows": 57,
+  "test_rows": 18,
+  "accuracy_percent": 44.44,
+  "macro_f1_percent": 41.11,
+  "classification_report": {
+    "Negative": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "Neutral": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8333333333333334,
+      "support": 6.0
+    },
+    "Positive": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1-score": 0.4,
+      "support": 6.0
+    },
+    "accuracy": 0.4444444444444444,
+    "macro avg": {
+      "precision": 0.3888888888888889,
+      "recall": 0.4444444444444445,
+      "f1-score": 0.41111111111111115,
+      "support": 18.0
+    },
+    "weighted avg": {
+      "precision": 0.3888888888888889,
+      "recall": 0.4444444444444444,
+      "f1-score": 0.41111111111111115,
+      "support": 18.0
+    }
+  },
+  "confusion_matrix_labels": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      5,
+      1
+    ],
+    [
+      3,
+      0,
+      3
+    ]
+  ],
+  "warning": "This is a small hand-curated demonstration dataset. Its held-out scores are not representative of real-world performance."
+}
